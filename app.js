@@ -55,11 +55,15 @@
 
   // Numbering runs across both parts so the halfway screen doesn't feel like the end.
   const offset = S.offset || 0;
-  const total = offset + qs.length + (S.followingCount || 0);
+  // Break screens (type 'break') sit between questions but don't count as questions.
+  const isBreak = q => q.type === 'break';
+  const nQ = qs.filter(q => !isBreak(q)).length;
+  const total = offset + nQ + (S.followingCount || 0);
+  const askedBefore = k => qs.slice(0, k).filter(q => !isBreak(q)).length;
   function setProgress() {
-    const done = i < 0 ? offset : offset + Math.min(i, qs.length);
+    const done = i < 0 ? offset : offset + askedBefore(Math.min(i, qs.length));
     bar.style.width = Math.round((done / total) * 100) + '%';
-    count.textContent = i >= 0 && i < qs.length ? (offset + i + 1) + ' / ' + total : '';
+    count.textContent = i >= 0 && i < qs.length && !isBreak(qs[i]) ? (offset + askedBefore(i) + 1) + ' / ' + total : '';
   }
 
   function render() {
@@ -68,6 +72,7 @@
     window.scrollTo(0, 0);
     if (i < 0) return renderWelcome();
     if (i >= qs.length) return renderThanks();
+    if (isBreak(qs[i])) return renderBreak(qs[i]);
     renderQuestion(qs[i]);
   }
 
@@ -84,6 +89,22 @@
     const start = el('button', { class: 'primary', type: 'button' }, Object.keys(answers).length ? 'Continue' : "Let's go");
     start.onclick = () => { i = 0; render(); };
     main.append(el('div', { class: 'screen' }, kids), el('nav', { class: 'actions' }, start));
+  }
+
+  // A breather screen between sections: title, short text, optional GIF (hidden until the file exists).
+  function renderBreak(q) {
+    const kids = [kicker(q.kicker || 'Quick break', i), el('h1', {}, typeof q.title === 'function' ? q.title(firstName()) : q.title)];
+    if (q.gif) {
+      const g = el('img', { class: 'thanks-gif', src: q.gif, alt: q.gifAlt || '' });
+      g.onerror = () => g.remove();
+      kids.push(g);
+    }
+    if (q.body) kids.push(el('p', { class: 'lede' }, q.body));
+    const back = el('button', { class: 'ghost', type: 'button' }, 'Back');
+    back.onclick = () => { i -= 1; render(); };
+    const next = el('button', { class: 'primary', type: 'button' }, q.button || 'Next');
+    next.onclick = () => { i += 1; render(); };
+    main.append(el('div', { class: 'screen' }, kids), el('nav', { class: 'actions' }, back, next));
   }
 
   function renderQuestion(q) {
@@ -207,7 +228,7 @@
     const row = { response_id: rid };
     row['part' + S.part + '_submitted_at'] = new Date().toISOString();
     S.questions.filter(q => !qs.includes(q)).forEach(q => { row[q.id] = answers[q.id] || ''; }); // carried over, still sent for matching
-    qs.forEach(q => {
+    qs.filter(q => !isBreak(q)).forEach(q => {
       const v = answers[q.id];
       row[q.id] = Array.isArray(v) ? v.join('; ') : (v || '');
       if (q.other) row[q.id + '_other'] = answers[q.id + '_other'] || '';
@@ -255,15 +276,18 @@
   }
 
   // A one-time shower of Lilie squares. Skipped for people who turn off motion.
+  // Phones with Reduce Motion on (common on iPhones) used to get nothing, so the button looked broken.
+  // They now get a still sprinkle that fades in and out instead of falling pieces.
   function confetti() {
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const box = el('div', { class: 'confetti', 'aria-hidden': 'true' });
+    const still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const box = el('div', { class: 'confetti' + (still ? ' still' : ''), 'aria-hidden': 'true' });
     const colors = ['#0037A6', '#17B9E2', '#39B54A', '#F15A29', '#EE243E', '#FFF200', '#0E6BA5'];
     for (let n = 0; n < 110; n++) {
       const size = 6 + Math.round(Math.random() * 10);
       box.append(el('span', { style: [
         n % 3 === 0 ? 'border-radius:50%' : 'border-radius:0',
         'left:' + (Math.random() * 100) + '%',
+        still ? 'top:' + (Math.random() * 100) + '%' : '',
         'width:' + size + 'px', 'height:' + size + 'px',
         'background:' + colors[n % colors.length],
         'animation-delay:' + (Math.random() * 0.9).toFixed(2) + 's',

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>UANDES + Rice: Get to Know You</title>
-<link rel="stylesheet" href="styles.css?v=13">
+<link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
 <div class="hatch"></div>
@@ -50,8 +50,12 @@ window.SURVEY = {
     { id: 'exp_entrepreneurship', type: 'scale', section: 'You and the program', title: 'My experience in entrepreneurship', ends: ['0 = none', '10 = expert'] },
     { id: 'ability_identify', type: 'scale', section: 'You and the program', title: 'My ability to identify opportunities that could be new ideas worth building', ends: ['0 = low confidence', '10 = high confidence'] },
     { id: 'ability_field', type: 'scale', section: 'You and the program', title: "My ability to collect data out in the field to understand if there's an opportunity to pursue", ends: ['0 = low confidence', '10 = high confidence'] },
+    { id: 'exp_ai_prototypes', type: 'scale', section: 'You and the program', title: 'My experience using AI to build prototypes', ends: ['0 = none', '10 = expert'] },
     { id: 'prior_experience', type: 'long', section: 'You and the program', title: "Tell us a bit about any experience with innovation, entrepreneurship or projects you've built.", help: 'None is fine.' },
     { id: 'problem', type: 'long', section: 'You and the program', title: "What's a problem you've seen in a service or health care experience that frustrates you?" },
+    { type: 'break', kicker: 'Quick break', title: name => name ? 'Nice work, ' + name + '!' : 'Nice work!', body: "That's the serious part done. Now the fun stuff: music, food and what you want to do in Houston.",
+      // GIF goes here later. Hidden until the file exists.
+      gif: 'assets/gif-part2-break.gif', gifAlt: '' },
     { id: 'hype_song', type: 'text', section: 'Your trip', title: "What's your hype song?", placeholder: 'Song and artist' },
     { id: 'texas_food', type: 'multi', section: 'Your trip', title: 'What American or Texas food do you want to try first?', help: 'Pick all that apply.', options: ['BBQ', 'Tex-Mex', 'Kolaches', 'Donuts', 'Burgers', "Buc-ee's anything"], other: true },
     { id: 'recharge', type: 'long', section: 'Your trip', title: 'After a long day away from home, what helps you recharge and feel like yourself?' },
@@ -68,6 +72,6 @@ window.SURVEY = {
   }
 };
 </script>
-<script src="app.js?v=12"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

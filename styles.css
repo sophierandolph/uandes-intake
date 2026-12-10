@@ -100,7 +100,9 @@ h2 { text-transform: none; font-size: clamp(23px, 6vw, 34px); line-height: 1.12;
 .countdown { margin: 22px 0 4px; text-align: center; border: 2px solid var(--navy); padding: 14px 12px; }
 .countdown-num { display: block; font-size: 56px; line-height: 1; font-weight: 700; color: var(--navy); }
 .countdown-label { display: block; margin-top: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
-.confetti-again { margin: 0 auto; }
+.confetti-again { margin: 0 auto; background: var(--white); color: var(--navy); border: 2px solid var(--navy); }
+.confetti.still span { animation-name: pop; animation-timing-function: ease-in-out; }
+@keyframes pop { 0% { opacity: 0; } 25%, 70% { opacity: 1; } 100% { opacity: 0; } }
 
 /* Final screen: a square that cycles through the Lilie palette, like a GIF */
 .color-card { aspect-ratio: 3 / 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 8px 16px; border: 2px solid var(--navy); background: var(--navy); color: var(--white); animation: lilie-cycle 4.2s steps(1, end) infinite; }
