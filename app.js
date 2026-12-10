@@ -262,16 +262,18 @@
       main.append(el('nav', { class: 'actions' }, go));
       if (t.next.note) main.append(el('p', { class: 'help', style: 'margin-top:10px;text-align:center' }, t.next.note));
     }
-    if (t.countdown) {
-      const days = Math.ceil((new Date(t.countdown + 'T00:00:00') - new Date()) / 86400000);
-      if (days > 0) main.append(el('div', { class: 'countdown' }, el('span', { class: 'countdown-num' }, String(days)), el('span', { class: 'countdown-label' }, days === 1 ? 'day until Houston' : 'days until Houston')));
-    }
+    // The button goes above the countdown so it shows without scrolling on a short laptop screen
+    // (Felipe's Zoom test 12/10: no button in view).
     if (!t.next) {
       confetti();
       setTimeout(confetti, 1200);
       const again = el('button', { class: 'button confetti-again', type: 'button' }, 'More confetti');
       again.onclick = confetti;
-      main.append(el('nav', { class: 'actions' }, again));
+      main.append(el('nav', { class: 'actions confetti-nav' }, again));
+    }
+    if (t.countdown) {
+      const days = Math.ceil((new Date(t.countdown + 'T00:00:00') - new Date()) / 86400000);
+      if (days > 0) main.append(el('div', { class: 'countdown' }, el('span', { class: 'countdown-num' }, String(days)), el('span', { class: 'countdown-label' }, days === 1 ? 'day until Houston' : 'days until Houston')));
     }
   }
 
