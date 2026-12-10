@@ -84,8 +84,8 @@ footer.foot { text-align: center; font-size: 11px; letter-spacing: 0.12em; text-
 
 .thanks-gif { width: auto; max-width: 100%; height: auto; max-height: min(28vh, 240px); display: block; margin: 0 auto; border: 2px solid var(--navy); }
 .confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 50; }
-.confetti span { position: absolute; top: -20px; display: block; animation-name: fall; animation-timing-function: cubic-bezier(.25,.6,.4,1); animation-fill-mode: forwards; }
-@keyframes fall { to { transform: translate(var(--drift), 105vh) rotate(var(--spin)); } }
+.confetti span { position: absolute; top: -20px; display: block; animation-name: fall; animation-timing-function: cubic-bezier(.35,.1,.7,1); animation-fill-mode: forwards; }
+@keyframes fall { to { transform: translate(var(--drift), calc(100vh + 40px)) rotate(var(--spin)); } }
 
 .scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; }
 .scale-btn { padding: 14px 0; font-size: 15px; min-width: 0; letter-spacing: 0; background: var(--white); color: var(--navy); border: 2px solid var(--line); }
